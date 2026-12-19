@@ -126,8 +126,12 @@
       <h2 id="dialog-title">Выбранный формат</h2>
       <div class="dialog-price" id="dialog-price"></div>
       <p id="dialog-description"></p>
-      <div class="dialog-note">Это предварительный просмотр следующего шага. Заказ ещё не создаётся, данные не отправляются и оплата не производится. Мы подключим оформление после настройки backend и платёжного провайдера.</div>
-      <div class="dialog-actions"><button class="btn" type="button" id="dialog-close">Понятно</button></div>
+      <div class="dialog-note">Сейчас создаётся только заявка со статусом «ожидает оплаты». Деньги не списываются. Онлайн-оплата будет подключена отдельно после тестирования.</div>
+      <p id="order-result" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="btn secondary" type="button" id="dialog-close">Закрыть</button>
+        <button class="btn" type="button" id="create-order">Создать заявку</button>
+      </div>
     </div>
   </dialog>
 
@@ -137,6 +141,11 @@
     const dialog = document.getElementById("selection-dialog");
     const price = document.getElementById("dialog-price");
     const description = document.getElementById("dialog-description");
+    const orderResult = document.getElementById("order-result");
+    const createOrderButton = document.getElementById("create-order");
+    const API_URL = "https://irk-computers.silame83.workers.dev";
+    let selectedProduct = null;
+    let idempotencyKey = null;
     const options = {
       challenge: {name:"Challenge",price:"₪99",description:"Групповой пятидневный формат с заданиями, активностью и поддержкой в группе."},
       personal: {name:"Personal",price:"₪149",description:"Индивидуальный разбор Instagram-профиля на основе существующей анкеты с PDF-отчётом и рекомендациями."}
@@ -145,12 +154,47 @@
       button.addEventListener("click", () => {
         const selected = options[button.dataset.select];
         if (!selected) return;
+        selectedProduct = button.dataset.select;
+        idempotencyKey = crypto.randomUUID();
+        orderResult.textContent = "";
+        createOrderButton.disabled = false;
+        createOrderButton.textContent = "Создать заявку";
         document.getElementById("dialog-title").textContent = selected.name;
         price.textContent = selected.price;
         description.textContent = selected.description;
         if (typeof dialog.showModal === "function") dialog.showModal();
         else alert(selected.name + " — " + selected.price + ". Онлайн-оформление пока не подключено.");
       });
+    });
+    createOrderButton.addEventListener("click", async () => {
+      if (!selectedProduct || !idempotencyKey) return;
+      createOrderButton.disabled = true;
+      createOrderButton.textContent = "Отправляем…";
+      orderResult.textContent = "Создаём заявку. Пожалуйста, подожди.";
+      try {
+        const response = await fetch(API_URL + "/api/orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey
+          },
+          body: JSON.stringify({ product: selectedProduct })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.order) {
+          throw new Error(result.message || result.error || "Не удалось создать заявку.");
+        }
+        orderResult.textContent = "Заявка создана. Номер: " + result.order.order_id +
+          ". Статус: ожидает оплаты. Оплата пока не производится.";
+        createOrderButton.textContent = "Заявка создана";
+        idempotencyKey = null;
+      } catch (error) {
+        orderResult.textContent = "Ошибка: " + (error.message || "Сервис временно недоступен.") +
+          " Можно повторить попытку.";
+        createOrderButton.disabled = false;
+        createOrderButton.textContent = "Повторить";
+        // Keep the same idempotency key for safe retry after a network failure.
+      }
     });
     document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
