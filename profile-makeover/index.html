@@ -16,7 +16,7 @@
     :root{--bg:#10251e;--panel:#19352b;--panel2:#203d32;--cream:#f5f0e5;--muted:#c0cbbf;--gold:#d8bd82;--line:#3a5548;--sage:#a8c2ae;--focus:#f0d99e}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#315342 0,transparent 40%),var(--bg);color:var(--cream);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-    header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}header a{text-decoration:none}.brand{font-weight:750;letter-spacing:.08em;white-space:nowrap}.brand span{color:var(--gold)}.back{font-size:13px;color:var(--muted)}
+    header{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}header a{text-decoration:none}.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.brand img{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 7px rgba(0,0,0,.24))}.brand-copy{display:grid;line-height:1.02;letter-spacing:.055em}.brand-copy strong{font-size:22px;font-weight:850;color:#fff}.brand-copy span{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.17em;margin-top:5px}.back{font-size:13px;color:var(--muted)}
     .hero{padding:86px 0 76px;max-width:850px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:700}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.04;letter-spacing:-.045em;margin:18px 0}.hero p{font-size:19px;color:var(--muted);max-width:720px}.note{color:var(--sage);font-size:14px}
     .section{padding:54px 0;border-top:1px solid var(--line)}h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:10px 0 16px}.intro{color:var(--muted);max-width:720px}
     .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.offer{display:flex;flex-direction:column;background:rgba(25,53,43,.9);border:1px solid var(--line);border-radius:16px;padding:26px}.offer.featured{border-color:#9c885d}.offer h3{font-size:23px;margin:0}.price{font-size:42px;font-weight:800;color:var(--gold);margin:8px 0}.offer p,.offer li{color:var(--muted)}.offer ul{padding-left:20px;margin-bottom:24px}.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -26,13 +26,13 @@
     .cta{margin:38px 0 64px;padding:30px;border:1px solid #766b4e;background:linear-gradient(120deg,#203d30,#192b24);border-radius:16px}.cta p{color:var(--muted)}.cta-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.disclaimer{font-size:13px;color:var(--muted)}
     footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
     dialog{width:min(520px,calc(100% - 32px));border:1px solid #718574;border-radius:16px;padding:0;background:#172e25;color:var(--cream);box-shadow:0 24px 80px #0009}dialog::backdrop{background:#06110dcc;backdrop-filter:blur(3px)}.dialog-inner{padding:26px}.dialog-inner h2{font-size:27px}.dialog-price{font-size:30px;color:var(--gold);font-weight:800}.dialog-note{padding:14px;border:1px solid #756b4e;border-radius:10px;background:#21392e;color:var(--muted);font-size:14px}.dialog-actions{display:flex;justify-content:flex-end;margin-top:20px}
-    @media(max-width:720px){.offers,.steps{grid-template-columns:1fr}.hero{padding:65px 0}.offer{padding:22px}.cta{padding:23px}.back{font-size:12px;text-align:right}header{min-height:68px}}
+    @media(max-width:720px){.offers,.steps{grid-template-columns:1fr}.hero{padding:65px 0}.offer{padding:22px}.cta{padding:23px}.back{font-size:12px;text-align:right}header{min-height:68px}.brand img{width:46px;height:46px}.brand-copy strong{font-size:19px}.brand-copy span{font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="/">I.R.K <span>COMPUTERS</span></a>
+    <a class="brand" href="/" aria-label="I.R.K Computers — главная"><img src="/assets/irk-cube-logo.svg" alt=""><span class="brand-copy"><strong>I.R.K</strong><span>COMPUTERS</span></span></a>
     <a class="back" href="/">← Главная I.R.K Computers</a>
   </header>
   <main class="wrap">
