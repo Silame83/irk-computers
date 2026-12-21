@@ -14,7 +14,7 @@
  <path d="M370 118 210 208 210 392 370 300Z" fill="url(#right)"/>
 </g>
 <!-- A compact, centered I; the center seam starts below the top face so it never crosses the letter. -->
-<path d="M198 76H222V88H216V132H204V88H198Z M198 132H222V144H198Z" fill="#fff9e9"/>
+<path d="M184 58H236V78H219V146H236V166H184V146H201V78H184Z" fill="#fff9e9"/>
 <!-- R and K use the same normalized proportions on equal-size projected face planes. -->
 <g fill="#fff9e9" transform="matrix(160 90 0 182 50 118)">
  <path fill-rule="evenodd" d="M.31 .27H.55C.68 .27 .75 .35 .75 .47C.75 .57 .70 .63 .61 .66L.77 .74H.60L.47 .66H.43V.74H.31ZM.43 .37V.56H.54C.60 .56 .64 .53 .64 .47C.64 .40 .60 .37 .54 .37Z"/>
