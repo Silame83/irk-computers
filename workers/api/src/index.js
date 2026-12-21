@@ -50,14 +50,20 @@ async function handleCreateOrder(request, env, origin) {
     return json({ error: "invalid_idempotency_key" }, 400, origin);
   }
 
-  const contentLength = Number(request.headers.get("Content-Length") || "0");
-  if (contentLength > 2048) {
+  // Enforce the body limit on actual bytes; Content-Length may be absent.
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "invalid_request_body" }, 400, origin);
+  }
+  if (new TextEncoder().encode(rawBody).byteLength > 2048) {
     return json({ error: "payload_too_large" }, 413, origin);
   }
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return json({ error: "invalid_json" }, 400, origin);
   }
