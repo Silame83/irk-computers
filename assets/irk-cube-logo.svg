@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
-<title id="title">I.R.K Computers cube mark</title>
-<desc id="desc">Isometric cube logo: I on the top face, perspective-aligned R on the left face and K on the right face, with gold edges and blue and navy faces. Transparent background.</desc>
+<title id="title">I.R.K Computers cube logo</title>
+<desc id="desc">A blue and navy isometric cube with gold edges. Large centered white I, R and K letters sit flat on the top, left and right faces. Transparent background.</desc>
 <defs>
  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35c1ff"/><stop offset=".5" stop-color="#087bd0"/><stop offset="1" stop-color="#06417d"/></linearGradient>
  <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17436c"/><stop offset="1" stop-color="#071b32"/></linearGradient>
@@ -15,10 +15,15 @@
  <path d="M50 118 210 208 210 392 50 300Z" fill="url(#left)"/>
  <path d="M370 118 210 208 210 392 370 300Z" fill="url(#right)"/>
 </g>
+<!-- Each side letter is drawn in a square face coordinate system, then projected onto the face. -->
 <g fill="#fff9e9" font-family="Arial, Helvetica, sans-serif" font-weight="800" text-anchor="middle">
  <text x="210" y="144" font-size="100">I</text>
- <g clip-path="url(#leftClip)"><text x="50" y="75" font-size="55" transform="matrix(1.25 .70 0 1.35 50 118)">R</text></g>
- <g clip-path="url(#rightClip)"><text x="50" y="75" font-size="55" transform="matrix(1.25 -.70 0 1.35 210 208)">K</text></g>
+ <g clip-path="url(#leftClip)" transform="matrix(160 90 0 182 50 118)">
+  <text x=".5" y=".72" font-size=".78">R</text>
+ </g>
+ <g clip-path="url(#rightClip)" transform="matrix(160 -90 0 182 210 208)">
+  <text x=".5" y=".72" font-size=".78">K</text>
+ </g>
 </g>
 <path d="M210 28v180M50 118 210 208 370 118" fill="none" stroke="#fff0b3" stroke-width="3.5" opacity=".8"/>
 <path d="M62 121 210 204 358 121" fill="none" stroke="#fff2bf" stroke-width="2" opacity=".45"/>
