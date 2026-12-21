@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
 <title id="title">I.R.K Computers cube logo</title>
-<desc id="desc">Transparent isometric cube with gold edges, blue faces, and large centered I, R and K letters aligned to the three faces.</desc>
+<desc id="desc">Three-dimensional blue cube with gold edges. A clean white I is centered on the top face, with proportionate R and K centered on the left and right faces. Transparent background.</desc>
 <defs>
  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35c1ff"/><stop offset=".5" stop-color="#087bd0"/><stop offset="1" stop-color="#06417d"/></linearGradient>
  <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17436c"/><stop offset="1" stop-color="#071b32"/></linearGradient>
@@ -13,12 +13,15 @@
  <path d="M50 118 210 208 210 392 50 300Z" fill="url(#left)"/>
  <path d="M370 118 210 208 210 392 370 300Z" fill="url(#right)"/>
 </g>
-<text x="210" y="145" fill="#fff9e9" font-family="Arial,Helvetica,sans-serif" font-size="100" font-weight="800" text-anchor="middle">I</text>
+<!-- A compact, centered I; the center seam starts below the top face so it never crosses the letter. -->
+<path d="M198 76H222V88H216V132H204V88H198Z M198 132H222V144H198Z" fill="#fff9e9"/>
+<!-- R and K use the same normalized proportions on equal-size projected face planes. -->
 <g fill="#fff9e9" transform="matrix(160 90 0 182 50 118)">
- <path fill-rule="evenodd" d="M.22 .18H.57C.76 .18 .86 .29 .86 .45C.86 .58 .79 .67 .66 .71L.87 .88H.63L.46 .72H.39V.88H.22ZM.39 .34V.57H.55C.64 .57 .69 .53 .69 .45C.69 .37 .64 .34 .55 .34Z"/>
+ <path fill-rule="evenodd" d="M.31 .27H.55C.68 .27 .75 .35 .75 .47C.75 .57 .70 .63 .61 .66L.77 .74H.60L.47 .66H.43V.74H.31ZM.43 .37V.56H.54C.60 .56 .64 .53 .64 .47C.64 .40 .60 .37 .54 .37Z"/>
 </g>
 <g fill="#fff9e9" transform="matrix(160 -90 0 182 210 208)">
- <path d="M.22 .18H.40V.43L.65 .18H.88L.57 .49L.89 .88H.66L.40 .57V.88H.22Z"/>
+ <path d="M.31 .27H.43V.46L.62 .27H.78L.55 .50L.79 .74H.62L.43 .55V.74H.31Z"/>
 </g>
-<path d="M210 28v364M50 118 210 208 370 118" fill="none" stroke="#fff0b3" stroke-width="3.5" opacity=".82"/>
+<!-- Only the true front vertical edge; no line crosses the I on the top face. -->
+<path d="M210 208V392" fill="none" stroke="#fff0b3" stroke-width="3.5" opacity=".82"/>
 </svg>
