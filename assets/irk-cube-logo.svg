@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+<title id="title">I.R.K Computers cube mark</title><desc id="desc">Three dimensional cube with I, R and K letters in navy, electric blue and gold.</desc>
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28b8ff"/><stop offset=".52" stop-color="#0875c9"/><stop offset="1" stop-color="#063d78"/></linearGradient>
+ <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163e66"/><stop offset="1" stop-color="#071b32"/></linearGradient>
+ <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e4772"/><stop offset="1" stop-color="#04172c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#d8ad50"/><stop offset="1" stop-color="#9d6b20"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round">
+ <path d="M210 28 370 118 210 208 50 118Z" fill="url(#top)"/>
+ <path d="M50 118 210 208 210 392 50 300Z" fill="url(#left)"/>
+ <path d="M370 118 210 208 210 392 370 300Z" fill="url(#right)"/>
+</g>
+<path d="M210 28v180" fill="none" stroke="#f5d987" stroke-width="4" opacity=".8"/>
+<path d="M50 118 210 208 370 118" fill="none" stroke="#ffe7a0" stroke-width="4" opacity=".75"/>
+<g fill="#fff8df" font-family="Arial,Helvetica,sans-serif" font-weight="800" text-anchor="middle">
+ <text x="210" y="144" font-size="100">I</text>
+ <text x="127" y="285" font-size="104" transform="rotate(-2 127 285)">R</text>
+ <text x="292" y="285" font-size="104">K</text>
+</g>
+<path d="M62 121 210 204 358 121" fill="none" stroke="#fff2bf" stroke-width="2" opacity=".55"/>
+</svg>
