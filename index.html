@@ -14,7 +14,7 @@
     .nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand img{width:62px;height:62px;object-fit:contain}.brand-copy{display:grid;line-height:1.05;letter-spacing:.055em}.brand-copy strong{font-size:23px;color:#fff;font-weight:800}.brand-copy span{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.16em;margin-top:5px}
     .nav-links{display:flex;align-items:center;gap:30px}.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;transition:color .2s}.nav-links a:hover{color:var(--gold2)}.nav-cta{padding:11px 17px;border:1px solid var(--gold);border-radius:8px;color:var(--gold2)!important}
     .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:86px 0 92px;min-height:470px}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,5.5vw,68px);line-height:1.04;letter-spacing:-.045em;margin:18px 0}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);font-size:18px;max-width:590px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:750;background:linear-gradient(135deg,#f1d58f,#c99539);color:#14251d;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:transparent;border:1px solid #658c77;color:var(--cream);box-shadow:none}
-    .hero-art{position:relative;min-height:0;display:grid;place-items:center;overflow:visible}.hero-art img{display:block;width:100%;max-width:650px;height:auto;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 18px 30px rgba(0,0,0,.34))}
+    .hero-art{position:relative;min-height:420px;display:grid;place-items:center;isolation:isolate;overflow:visible}.hero-scene{position:absolute;inset:-7% -12%;width:124%;height:114%;z-index:-1;overflow:visible;pointer-events:none}.hero-art img{position:relative;display:block;width:min(235px,54%);height:auto;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(0,0,0,.48)) drop-shadow(0 0 22px rgba(235,190,91,.24))}
     .section{padding:62px 0;border-top:1px solid rgba(214,173,92,.18)}.section h2{font-size:clamp(28px,3.8vw,40px);line-height:1.15;margin:8px 0 12px}.section-intro{color:var(--muted);max-width:700px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.card{background:linear-gradient(145deg,rgba(18,59,44,.94),rgba(10,39,30,.92));border:1px solid var(--line);border-radius:14px;padding:24px;min-height:178px;box-shadow:0 12px 32px rgba(0,0,0,.12)}.card .tag{color:var(--gold2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.card h3{margin:10px 0 7px;font-size:19px}.card p{color:var(--muted);margin:0}.card-icon{width:38px;height:38px;margin-bottom:14px;color:var(--gold2)}
     .product{display:flex;justify-content:space-between;gap:24px;align-items:center;background:linear-gradient(110deg,#123c2d,#0b2b21 70%);border:1px solid rgba(214,173,92,.68);border-radius:16px;padding:28px 30px;margin-top:30px;box-shadow:0 16px 44px rgba(0,0,0,.18)}.product p{color:var(--muted);max-width:650px}.product h2{margin:7px 0}.product small{color:var(--gold2)}.product a{white-space:nowrap}
     .about-note{max-width:760px}.footer{padding:28px 0;color:var(--muted);font-size:13px;border-top:1px solid rgba(214,173,92,.2);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand img{width:30px;height:30px}
@@ -38,8 +38,45 @@
         <p>I.R.K Computers builds useful digital products and technology solutions that help people and businesses work with greater clarity and confidence.</p>
         <div class="actions"><a class="btn" href="#solutions">Explore solutions <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">About I.R.K Computers</a></div>
       </div>
-      <div class="hero-art" aria-label="I.R.K Computers cinematic emerald and gold globe artwork">
-        <img src="/assets/irk-hero-art.svg" alt="I.R.K Computers cube over a glowing digital globe and emerald-gold platform">
+      <div class="hero-art" aria-label="I.R.K Computers cube with a glowing digital globe and emerald-gold platform">
+        <svg class="hero-scene" viewBox="0 0 620 460" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="globeAura"><stop stop-color="#18a976" stop-opacity=".32"/><stop offset="1" stop-color="#0b3e2d" stop-opacity="0"/></radialGradient>
+            <linearGradient id="goldOrbit" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d6ad5c" stop-opacity="0"/><stop offset=".5" stop-color="#f5d98e"/><stop offset="1" stop-color="#d6ad5c" stop-opacity="0"/></linearGradient>
+            <linearGradient id="greenWave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0b7652" stop-opacity="0"/><stop offset=".5" stop-color="#37e4aa" stop-opacity=".9"/><stop offset="1" stop-color="#0b7652" stop-opacity="0"/></linearGradient>
+            <pattern id="worldDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#8de9bd" opacity=".8"/></pattern>
+            <clipPath id="globeClip"><circle cx="316" cy="166" r="126"/></clipPath>
+            <filter id="goldGlow"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <circle cx="316" cy="166" r="160" fill="url(#globeAura)"/>
+          <circle cx="316" cy="166" r="126" fill="#075b40" fill-opacity=".15" stroke="#3dc995" stroke-opacity=".55" stroke-width="1.4"/>
+          <g clip-path="url(#globeClip)" fill="none" stroke="#58d9a1" stroke-opacity=".25">
+            <ellipse cx="316" cy="166" rx="126" ry="48"/><ellipse cx="316" cy="166" rx="126" ry="91"/>
+            <ellipse cx="316" cy="166" rx="58" ry="126"/><ellipse cx="316" cy="166" rx="98" ry="126"/>
+          </g>
+          <g clip-path="url(#globeClip)">
+            <path d="M205 119 225 91 257 86 272 101 294 94 309 111 333 102 352 121 377 128 388 151 369 165 359 188 337 193 319 220 292 224 276 203 255 194 243 171 221 162Z" fill="url(#worldDots)"/>
+            <path d="M294 206 313 213 329 239 322 270 306 292 291 275 282 247Z" fill="url(#worldDots)"/>
+            <path d="M359 202 386 196 407 212 394 231 370 225Z" fill="url(#worldDots)"/>
+          </g>
+          <g fill="none" stroke="#d6ad5c" stroke-width="1.4" opacity=".86">
+            <path d="M45 220Q158 22 316 32T574 144"/>
+            <path d="M64 306Q206 372 350 286T588 240"/>
+            <path d="M130 76Q258 2 390 61T565 329"/>
+          </g>
+          <g fill="#ffe6a6" filter="url(#goldGlow)">
+            <circle cx="45" cy="220" r="5"/><circle cx="158" cy="58" r="4"/><circle cx="316" cy="32" r="4"/><circle cx="574" cy="144" r="4"/><circle cx="588" cy="240" r="4"/><circle cx="130" cy="76" r="4"/>
+          </g>
+          <g fill="#fff0bd"><circle cx="45" cy="220" r="2"/><circle cx="158" cy="58" r="2"/><circle cx="316" cy="32" r="2"/><circle cx="574" cy="144" r="2"/><circle cx="588" cy="240" r="2"/><circle cx="130" cy="76" r="2"/></g>
+          <path d="M-20 322Q100 245 210 316T420 315Q515 300 650 220" fill="none" stroke="url(#greenWave)" stroke-width="25" opacity=".6"/>
+          <path d="M-20 344Q110 260 225 333T430 326Q535 308 650 224" fill="none" stroke="url(#goldOrbit)" stroke-width="3"/>
+          <path d="M-10 392Q130 300 272 367T520 356Q580 344 650 298" fill="none" stroke="url(#greenWave)" stroke-width="14" opacity=".5"/>
+          <path d="M184 302 316 367 448 302 316 238Z" fill="#087d59" fill-opacity=".13" stroke="#2ed9a0" stroke-opacity=".82" stroke-width="2"/>
+          <path d="M213 302 316 353 419 302 316 251Z" fill="none" stroke="#e6bd67" stroke-opacity=".86" stroke-width="2"/>
+          <path d="M244 302 316 337 388 302 316 266Z" fill="none" stroke="#e6bd67" stroke-opacity=".55"/>
+          <path d="M316 354v22" stroke="#fff0b5" stroke-width="2" filter="url(#goldGlow)"/>
+        </svg>
+        <img src="/assets/irk-cube-logo.svg" alt="I.R.K Computers cube logo">
       </div>
     </section>
     <section class="section" id="solutions">
