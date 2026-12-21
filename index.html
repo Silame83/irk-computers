@@ -3,43 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b18">
+  <meta name="theme-color" content="#08291f">
   <meta name="description" content="I.R.K Computers — practical digital products, automation and IT solutions.">
   <title>I.R.K Computers — Digital products & IT solutions</title>
   <style>
-    :root{color-scheme:dark;--bg:#101b18;--panel:#172622;--cream:#f3efe5;--muted:#b7c5bd;--gold:#d6b879;--line:#31443d;--green:#9fbea9}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#294239 0,transparent 42%),var(--bg);color:var(--cream);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:.09em}.brand span{color:var(--gold)}.nav a{text-decoration:none;color:var(--muted);font-size:14px}
-    .hero{padding:110px 0 100px;max-width:850px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.045em;margin:20px 0}.hero p{color:var(--muted);font-size:19px;max-width:650px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:700;background:var(--gold);color:#17211d}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--cream)}
-    .section{padding:64px 0;border-top:1px solid var(--line)}.section h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 14px}.section-intro{color:var(--muted);max-width:650px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.card{background:rgba(23,38,34,.82);border:1px solid var(--line);border-radius:14px;padding:24px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}.card .tag{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.product{display:flex;justify-content:space-between;gap:24px;align-items:center;background:linear-gradient(120deg,#1b3029,#17231f);border:1px solid #526a5d;border-radius:16px;padding:30px;margin-top:30px}.product p{color:var(--muted);max-width:620px}.product a{white-space:nowrap}.footer{padding:32px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-    @media(max-width:760px){.hero{padding:76px 0}.cards{grid-template-columns:1fr}.product{align-items:flex-start;flex-direction:column}.nav{height:68px}}
+    :root{color-scheme:dark;--bg:#071e18;--bg2:#0b2d23;--panel:#10382b;--cream:#f5f1e7;--muted:#b8c9bf;--gold:#d6ad5c;--gold2:#f2d58e;--line:#285342;--green:#63a987;--navy:#0b2345;--cyan:#24a9df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 8%,#174b39 0,transparent 34%),linear-gradient(180deg,#08251d,var(--bg) 65%);color:var(--cream);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .site-header{position:relative;z-index:2;border-bottom:1px solid rgba(214,173,92,.3);background:rgba(5,25,19,.78);backdrop-filter:blur(14px)}
+    .nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand img{width:62px;height:62px;object-fit:contain}.brand-copy{display:grid;line-height:1.05;letter-spacing:.055em}.brand-copy strong{font-size:23px;color:#fff;font-weight:800}.brand-copy span{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.16em;margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:30px}.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;transition:color .2s}.nav-links a:hover{color:var(--gold2)}.nav-cta{padding:11px 17px;border:1px solid var(--gold);border-radius:8px;color:var(--gold2)!important}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:86px 0 92px;min-height:470px}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,5.5vw,68px);line-height:1.04;letter-spacing:-.045em;margin:18px 0}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);font-size:18px;max-width:590px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:750;background:linear-gradient(135deg,#f1d58f,#c99539);color:#14251d;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:transparent;border:1px solid #658c77;color:var(--cream);box-shadow:none}
+    .hero-art{position:relative;min-height:330px;display:grid;place-items:center;isolation:isolate}.hero-art:before{content:"";position:absolute;width:min(390px,88%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(38,160,117,.3),rgba(10,66,48,.22) 48%,transparent 70%);border:1px solid rgba(214,173,92,.24);box-shadow:0 0 70px rgba(20,139,94,.14),inset 0 0 55px rgba(214,173,92,.08);z-index:-1}.hero-art:after{content:"";position:absolute;width:90%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--green),transparent);transform:rotate(-16deg);opacity:.65;z-index:-1}.hero-art img{width:min(280px,72%);height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}.orbit{position:absolute;width:92%;height:55%;border:1px solid rgba(214,173,92,.38);border-radius:50%;transform:rotate(-19deg);z-index:-1}.orbit.two{width:78%;height:72%;transform:rotate(48deg);border-color:rgba(36,169,223,.22)}
+    .section{padding:62px 0;border-top:1px solid rgba(214,173,92,.18)}.section h2{font-size:clamp(28px,3.8vw,40px);line-height:1.15;margin:8px 0 12px}.section-intro{color:var(--muted);max-width:700px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.card{background:linear-gradient(145deg,rgba(18,59,44,.94),rgba(10,39,30,.92));border:1px solid var(--line);border-radius:14px;padding:24px;min-height:178px;box-shadow:0 12px 32px rgba(0,0,0,.12)}.card .tag{color:var(--gold2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.card h3{margin:10px 0 7px;font-size:19px}.card p{color:var(--muted);margin:0}.card-icon{width:38px;height:38px;margin-bottom:14px;color:var(--gold2)}
+    .product{display:flex;justify-content:space-between;gap:24px;align-items:center;background:linear-gradient(110deg,#123c2d,#0b2b21 70%);border:1px solid rgba(214,173,92,.68);border-radius:16px;padding:28px 30px;margin-top:30px;box-shadow:0 16px 44px rgba(0,0,0,.18)}.product p{color:var(--muted);max-width:650px}.product h2{margin:7px 0}.product small{color:var(--gold2)}.product a{white-space:nowrap}
+    .about-note{max-width:760px}.footer{padding:28px 0;color:var(--muted);font-size:13px;border-top:1px solid rgba(214,173,92,.2);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand img{width:30px;height:30px}
+    @media(max-width:800px){.nav{min-height:76px}.brand img{width:52px;height:52px}.brand-copy strong{font-size:20px}.nav-links{gap:14px}.nav-links a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:66px 0 58px;gap:4px}.hero-art{min-height:260px;grid-row:1}.hero-copy{grid-row:2}.hero-art img{width:205px}.cards{grid-template-columns:1fr}.card{min-height:0}.product{align-items:flex-start;flex-direction:column}.product a{white-space:normal}.section{padding:48px 0}}
+    @media(max-width:420px){.wrap{width:min(100% - 30px,1160px)}.brand img{width:46px;height:46px}.brand-copy strong{font-size:18px}.brand-copy span{font-size:10px}.nav-cta{padding:9px 11px;font-size:12px!important}.hero h1{font-size:42px}.hero p{font-size:16px}.footer{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="wrap nav"><a class="brand" href="/" aria-label="I.R.K Computers home">I.R.K <span>COMPUTERS</span></a><a href="#solutions">Digital solutions</a></header>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="I.R.K Computers home"><img src="/assets/irk-cube-logo.svg" alt=""><span class="brand-copy"><strong>I.R.K</strong><span>COMPUTERS</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#solutions">Solutions</a><a href="#about">About</a><a class="nav-cta" href="mailto:hello@irk-computers.com">Get in touch ↗</a></nav>
+    </div>
+  </header>
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Technology · Automation · Digital products</div>
-      <h1>Practical technology.<br>Thoughtful digital experiences.</h1>
-      <p>I.R.K Computers builds useful digital products and technology solutions that help people and businesses work with greater clarity and confidence.</p>
-      <div class="actions"><a class="btn" href="#solutions">Explore solutions</a><a class="btn secondary" href="#about">About I.R.K Computers</a></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Technology · Automation · Digital products</div>
+        <h1>Practical technology.<br><span>Thoughtful digital experiences.</span></h1>
+        <p>I.R.K Computers builds useful digital products and technology solutions that help people and businesses work with greater clarity and confidence.</p>
+        <div class="actions"><a class="btn" href="#solutions">Explore solutions <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">About I.R.K Computers</a></div>
+      </div>
+      <div class="hero-art" aria-label="I.R.K Computers gold and blue cube logo"><span class="orbit"></span><span class="orbit two"></span><img src="/assets/irk-cube-logo.svg" alt="I.R.K Computers cube logo"></div>
     </section>
     <section class="section" id="solutions">
       <div class="eyebrow">What we do</div><h2>Digital tools with a clear purpose.</h2>
       <p class="section-intro">A growing portfolio spanning practical digital products, workflow automation and IT engineering.</p>
       <div class="cards">
-        <article class="card"><div class="tag">Digital products</div><h3>Focused experiences</h3><p>Simple, useful online products designed around real customer needs.</p></article>
-        <article class="card"><div class="tag">Automation</div><h3>Less repetitive work</h3><p>Thoughtful automation to streamline processes and connect tools.</p></article>
-        <article class="card"><div class="tag">IT solutions</div><h3>Reliable foundations</h3><p>Engineering-led infrastructure and technology solutions for modern teams.</p></article>
+        <article class="card"><svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="27" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M2 41h44M18 35l-2 6m14-6 2 6M15 20l5 5 10-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tag">Digital products</div><h3>Focused experiences</h3><p>Simple, useful online products designed around real customer needs.</p></article>
+        <article class="card"><svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4v7m0 26v7M4 24h7m26 0h7M10 10l5 5m18 18 5 5m0-28-5 5M15 33l-5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg><div class="tag">Automation</div><h3>Less repetitive work</h3><p>Thoughtful automation to streamline processes and connect tools.</p></article>
+        <article class="card"><svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6" stroke="currentColor" stroke-width="2.5"/><path d="M8 10v28c0 3.3 7.2 6 16 6s16-2.7 16-6V10M8 20c0 3.3 7.2 6 16 6s16-2.7 16-6M8 29c0 3.3 7.2 6 16 6s16-2.7 16-6" stroke="currentColor" stroke-width="2.5"/></svg><div class="tag">IT solutions</div><h3>Reliable foundations</h3><p>Engineering-led infrastructure and technology solutions for modern teams.</p></article>
       </div>
       <article class="product">
         <div><div class="eyebrow">Featured digital product</div><h2>Profile Makeover</h2><p>A structured Instagram profile review with practical recommendations, plus a guided five-day group challenge.</p><small>Challenge ₪99 · Personal ₪149</small></div>
-        <a class="btn" href="/profile-makeover/">Explore Profile Makeover</a>
+        <a class="btn" href="/profile-makeover/">Explore Profile Makeover →</a>
       </article>
     </section>
-    <section class="section" id="about"><div class="eyebrow">About</div><h2>Built with an engineering mindset.</h2><p class="section-intro">I.R.K Computers is the umbrella brand for independent digital products and technology services. Each offering is developed with an emphasis on clarity, reliability and practical value.</p></section>
+    <section class="section" id="about"><div class="eyebrow">About</div><h2>Built with an engineering mindset.</h2><p class="section-intro about-note">I.R.K Computers is the umbrella brand for independent digital products and technology services. Each offering is developed with an emphasis on clarity, reliability and practical value.</p></section>
   </main>
-  <footer class="wrap footer">© <span id="year"></span> I.R.K Computers. All rights reserved.</footer>
+  <footer class="wrap footer"><span class="footer-brand"><img src="/assets/irk-cube-logo.svg" alt=""> I.R.K COMPUTERS · Technology · Digital Products · Automation</span><span>© <span id="year"></span> I.R.K Computers. All rights reserved.</span></footer>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
