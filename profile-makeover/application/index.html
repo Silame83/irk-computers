@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1d18">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Анкета Profile Makeover для клиентов Personal от I.R.K Computers.">
+  <title>Анкета Personal — Profile Makeover | I.R.K Computers</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1d18;--panel:#142b23;--cream:#f6f1e7;--muted:#b9c8bd;--gold:#dfc184;--line:#355346}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 4%,#315b45 0,transparent 32%),radial-gradient(ellipse at 4% 38%,#183a2e 0,transparent 35%),var(--bg);color:var(--cream);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(980px,calc(100% - 36px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
+    .brand{font-weight:850;letter-spacing:.08em;text-decoration:none;font-size:14px}.brand span{color:var(--gold)}
+    .back{font-size:13px;color:var(--muted);text-decoration:none}
+    main{padding:54px 0 72px}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:800}
+    h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 16px}
+    .intro{max-width:760px;color:var(--muted);margin:0}
+    .notice{margin:24px 0 28px;padding:16px 18px;border:1px solid #8b7952;border-radius:12px;background:linear-gradient(120deg,#233f31,#172d24);color:var(--cream);font-size:14px}
+    .form-shell{padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(20,43,35,.52);overflow:hidden}
+    iframe[data-tally-src]{display:block;width:100%;min-height:900px;border:0;background:transparent}
+    footer{border-top:1px solid #ffffff20;padding:24px 0 32px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .lang{display:flex;gap:8px}.lang button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--cream);padding:7px 10px;cursor:pointer}.lang button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+    [hidden]{display:none!important}
+    @media(max-width:600px){header{height:66px}.wrap{width:calc(100% - 24px)}main{padding:38px 0 48px}.form-shell{padding:7px;border-radius:12px}.notice{padding:13px}.back{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/">I.R.K <span>COMPUTERS</span></a>
+    <div class="lang" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uk" aria-pressed="false">UK</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">I.R.K Computers · Profile Makeover · Personal</div>
+    <section lang="ru" data-copy="ru">
+      <h1>Анкета для индивидуального разбора Instagram</h1>
+      <p class="intro">Заполните анкету и прикрепите два скриншота своего профиля. На основании предоставленной информации мы проведём индивидуальный анализ и подготовим PDF-отчёт с рекомендациями.</p>
+      <div class="notice"><strong>Следующий шаг после оплаты.</strong> Заполнение обычно занимает 3–5 минут. После отправки мы проверим информацию и приступим к подготовке отчёта.</div>
+    </section>
+    <section lang="uk" data-copy="uk" hidden>
+      <h1>Анкета для індивідуального аналізу Instagram</h1>
+      <p class="intro">Заповніть анкету та додайте два скриншоти свого профілю. На основі наданої інформації ми проведемо індивідуальний аналіз і підготуємо PDF-звіт із рекомендаціями.</p>
+      <div class="notice"><strong>Наступний крок після оплати.</strong> Заповнення зазвичай займає 3–5 хвилин. Після надсилання ми перевіримо інформацію та розпочнемо підготовку звіту.</div>
+    </section>
+    <div class="form-shell">
+      <iframe
+        data-tally-src="https://tally.so/embed/5X2qRQ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="900"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Profile Makeover — анкета для разбора Instagram"></iframe>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year"></span> I.R.K Computers</span>
+    <span>Profile Makeover · Personal</span>
+  </footer>
+  <script>
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
+      const lang=button.dataset.lang;
+      document.querySelectorAll("[data-copy]").forEach(section=>section.hidden=section.dataset.copy!==lang);
+      document.documentElement.lang=lang;
+      document.querySelectorAll("[data-lang]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    }));
+    (function(){
+      var d=document,w="https://tally.so/widgets/embed.js",v=function(){
+        if(typeof Tally!=="undefined"&&Tally.loadEmbeds){Tally.loadEmbeds();return;}
+        d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function(e){
+          try{if(/^https?:$/.test(new URL(e.dataset.tallySrc,d.baseURI).protocol))e.src=e.dataset.tallySrc;}catch(_){}
+        });
+      };
+      if(typeof Tally!=="undefined")v();
+      else if(!d.querySelector('script[src="'+w+'"]')){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}
+    })();
+  </script>
+</body>
+</html>
